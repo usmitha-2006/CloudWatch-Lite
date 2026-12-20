@@ -1,0 +1,34 @@
+:root {
+  /* surfaces: deep navy to charcoal-blue */
+  --bg: #0a1020;
+  --bg-sidebar: #080d1a;
+  --panel: #111a2e;
+  --panel-raised: #16223a;
+  --line: #1f2d49;
+  --line-strong: #2b3c5e;
+
+  /* text */
+  --text: #e8eef8;
+  --text-muted: #93a4c3;
+  --text-faint: #62759a;
+
+  /* accent + status */
+  --green: #2fd08a;
+  --green-soft: rgba(47, 208, 138, 0.14);
+  --amber: #f0b34a;
+  --amber-soft: rgba(240, 179, 74, 0.16);
+  --red: #f2706b;
+  --red-soft: rgba(242, 112, 107, 0.16);
+
+  /* chart series */
+  --series-cpu: #2fd08a;
+  --series-memory: #5aa9ff;
+  --series-disk: #a78bfa;
+
+  --font-ui: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-figures: 'IBM Plex Sans Condensed', 'IBM Plex Sans Variable', system-ui, 'Segoe UI', sans-serif;
+
+  --radius-panel: 6px;
+  --radius-small: 3px;
+  --sidebar-width: 232px;
+}

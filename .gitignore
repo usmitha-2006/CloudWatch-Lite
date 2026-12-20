@@ -1,0 +1,17 @@
+# secrets / local config
+.env
+*.local
+# backend
+backend/target/
+*.class
+*.log
+# frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+# IDEs / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

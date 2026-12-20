@@ -1,0 +1,433 @@
+/* ---------- panels ---------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.panel-header .hint {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------- health band ---------- */
+.health-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px 40px;
+  padding: 20px 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: var(--radius-panel);
+}
+
+.health-band.ok { border-left-color: var(--green); }
+.health-band.warning { border-left-color: var(--amber); }
+.health-band.critical { border-left-color: var(--red); }
+
+.health-state {
+  font-family: var(--font-figures);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.health-band.ok .health-state { color: var(--green); }
+.health-band.warning .health-state { color: var(--amber); }
+.health-band.critical .health-state { color: var(--red); }
+
+.health-reasons {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+}
+
+.health-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 20px;
+  margin: 0;
+  align-content: center;
+  font-size: 0.875rem;
+}
+
+.health-facts dt {
+  color: var(--text-faint);
+}
+
+.health-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- metric card ---------- */
+.metric-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.metric-name {
+  font-weight: 600;
+}
+
+.status-text {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.tone-ok { color: var(--green); }
+.tone-warning { color: var(--amber); }
+.tone-critical { color: var(--red); }
+
+.metric-value {
+  margin: 10px 0 14px;
+  font-family: var(--font-figures);
+  font-size: 3.25rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.metric-value small {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.metric-detail {
+  margin-top: 14px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- threshold meter ---------- */
+.meter {
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.meter-track {
+  position: relative;
+  height: 12px;
+  border-radius: var(--radius-small);
+  overflow: hidden;
+  background: linear-gradient(
+    to right,
+    rgba(47, 208, 138, 0.13) 0 var(--warn),
+    rgba(240, 179, 74, 0.2) var(--warn) var(--crit),
+    rgba(242, 112, 107, 0.24) var(--crit) 100%
+  );
+}
+
+.meter-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-small);
+  transition: width 0.6s ease-out;
+}
+
+.meter-fill.ok { background: var(--green); }
+.meter-fill.warning { background: var(--amber); }
+.meter-fill.critical { background: var(--red); }
+
+.meter-tick {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 16px;
+  border-left: 1px solid var(--line-strong);
+  transform: translateX(-0.5px);
+}
+
+.meter-tick span {
+  position: absolute;
+  top: 18px;
+  transform: translateX(-50%);
+  background: var(--panel);
+  padding: 0 2px;
+  font-size: 0.6875rem;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+/* ---------- tabs / toggles ---------- */
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+}
+
+.segmented button {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.segmented button:hover {
+  color: var(--text);
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--panel-raised);
+  color: var(--text);
+}
+
+.series-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.series-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.series-toggle .swatch {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.series-toggle[aria-pressed='false'] {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.series-toggle[aria-pressed='false'] .swatch {
+  opacity: 0.35;
+}
+
+/* ---------- charts ---------- */
+.chart-box {
+  width: 100%;
+  height: 300px;
+}
+
+.chart-box.tall {
+  height: 340px;
+}
+
+.chart-empty {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------- alerts ---------- */
+.alert-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alert-item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.alert-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.alert-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+
+.alert-dot.warning { background: var(--amber); }
+.alert-dot.critical { background: var(--red); }
+.alert-item.resolved .alert-dot { background: transparent; border: 2px solid var(--text-faint); }
+
+.alert-message {
+  overflow-wrap: anywhere;
+}
+
+.alert-meta {
+  grid-column: 2;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.alert-state {
+  grid-row: 1;
+  grid-column: 3;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.alert-state.active.warning { color: var(--amber); }
+.alert-state.active.critical { color: var(--red); }
+.alert-state.resolved { color: var(--text-faint); }
+
+/* ---------- messages ---------- */
+.state-message {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+}
+
+.state-message.error {
+  border-left: 4px solid var(--red);
+}
+
+.state-message p {
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.banner {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  font-size: 0.875rem;
+}
+
+.skeleton {
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  min-height: 150px;
+}
+
+/* ---------- settings ---------- */
+.threshold-row {
+  display: grid;
+  grid-template-columns: 110px 120px 120px max-content max-content;
+  justify-content: start;
+  gap: 12px 20px;
+  align-items: end;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.threshold-row:first-of-type {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.field input[type='number'] {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 7px;
+  font-size: 0.875rem;
+}
+
+.check input {
+  accent-color: var(--green);
+  width: 16px;
+  height: 16px;
+}
+
+.btn {
+  padding: 7px 16px;
+  border: 1px solid var(--green);
+  border-radius: var(--radius-small);
+  background: var(--green);
+  color: #06210f;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.row-feedback {
+  grid-column: 2 / -1;
+  min-height: 1.25rem;
+  font-size: 0.8125rem;
+}
+
+.row-feedback.error { color: var(--red); }
+.row-feedback.success { color: var(--green); }
+
+@media (max-width: 1100px) {
+  .health-band {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .threshold-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .threshold-row .metric-name,
+  .row-feedback {
+    grid-column: 1 / -1;
+  }
+  .metric-value {
+    font-size: 2.75rem;
+  }
+}
