@@ -12,9 +12,11 @@ spring:
     username: ${DB_USERNAME:cloudwatch}
     password: ${DB_PASSWORD}          # no default on purpose: set it in .env or the environment
     hikari:
-      connection-timeout: 5000
+      connection-timeout: 30000       # was 5000; too short for Render free + TiDB over TLS
+      initialization-fail-timeout: -1 # don't crash at startup if the DB is slow to respond
   jpa:
     open-in-view: false
+    database-platform: org.hibernate.dialect.MySQLDialect   # lets Hibernate pick a dialect without DB metadata
     hibernate:
       ddl-auto: update                # creates/updates tables on startup (see database/schema.sql)
     properties:
