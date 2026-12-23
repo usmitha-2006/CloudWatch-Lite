@@ -31,10 +31,13 @@ server:
     include-stacktrace: never
 
 cloudwatch:
+    agent:
+    token: ${CLOUDWATCH_AGENT_TOKEN:}
   version: "@project.version@"
-  sampling:
-    interval-ms: ${CLOUDWATCH_COLLECTION_INTERVAL_MS:3000}
-    initial-delay-ms: 2000
+ sampling:
+  interval-ms: ${CLOUDWATCH_COLLECTION_INTERVAL_MS:3000}
+  initial-delay-ms: 2000
+  local-collection-enabled: ${CLOUDWATCH_LOCAL_COLLECTION_ENABLED:true}
   retention:
     days: ${CLOUDWATCH_RETENTION_DAYS:7}
     cleanup-cron: "0 15 3 * * *"

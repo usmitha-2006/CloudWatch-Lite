@@ -1,5 +1,6 @@
 package com.cloudwatchlite.scheduler;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import com.cloudwatchlite.collector.MetricsCollector;
 import com.cloudwatchlite.service.MetricsService;
 import org.slf4j.Logger;
@@ -9,6 +10,11 @@ import org.springframework.stereotype.Component;
 
 /** Reads the host metrics at a fixed interval and hands them to the service for storage and alerting. */
 @Component
+@ConditionalOnProperty(
+        name = "cloudwatch.sampling.local-collection-enabled",
+        havingValue = "true",
+        matchIfMissing = true
+)
 public class MetricsCollectionScheduler {
 
     private static final Logger log = LoggerFactory.getLogger(MetricsCollectionScheduler.class);

@@ -39,6 +39,7 @@ public class MetricsService {
     private final MetricsCollector collector;
     private final MonitoringProperties properties;
     private final AtomicReference<MetricSnapshot> latest = new AtomicReference<>();
+    private final AtomicReference<SystemDetails> latestSystemDetails = new AtomicReference<>();
 
     public MetricsService(MetricSampleRepository sampleRepository, AlertService alertService,
                           ThresholdService thresholdService, MetricsCollector collector,
@@ -51,15 +52,25 @@ public class MetricsService {
     }
 
     /** Called by the scheduler for every new reading. The live value is cached before touching the database. */
-    public void record(MetricSnapshot snapshot) {
-        latest.set(snapshot);
-        sampleRepository.save(new MetricSample(
-                snapshot.capturedAt(), round1(snapshot.cpuPercent()),
-                round1(snapshot.memoryPercent()), snapshot.memoryUsedBytes(), snapshot.memoryTotalBytes(),
-                round1(snapshot.diskPercent()), snapshot.diskUsedBytes(), snapshot.diskTotalBytes(),
-                snapshot.uptimeSeconds()));
-        alertService.evaluate(snapshot);
-    }
+   public void record(MetricSnapshot snapshot) {
+    latestSystemDetails.set(collector.systemDetails());
+    saveSnapshot(snapshot);
+}
+
+public void recordAgent(MetricSnapshot snapshot, SystemDetails systemDetails) {
+    latestSystemDetails.set(systemDetails);
+    saveSnapshot(snapshot);
+}
+
+private void saveSnapshot(MetricSnapshot snapshot) {
+    latest.set(snapshot);
+    sampleRepository.save(new MetricSample(
+            snapshot.capturedAt(), round1(snapshot.cpuPercent()),
+            round1(snapshot.memoryPercent()), snapshot.memoryUsedBytes(), snapshot.memoryTotalBytes(),
+            round1(snapshot.diskPercent()), snapshot.diskUsedBytes(), snapshot.diskTotalBytes(),
+            snapshot.uptimeSeconds()));
+    alertService.evaluate(snapshot);
+}
 
     public Optional<MetricSnapshot> latestSnapshot() {
         return Optional.ofNullable(latest.get());
@@ -71,8 +82,10 @@ public class MetricsService {
             throw new MetricsUnavailableException("No metrics collected yet. Try again in a few seconds.");
         }
         Map<MetricType, AlertThreshold> thresholds = thresholdService.findAllByMetric();
-        SystemDetails host = collector.systemDetails();
-
+     SystemDetails host = latestSystemDetails.get();
+if (host == null) {
+    host = collector.systemDetails();
+}
         double cpu = s.cpuPercent();
         double mem = s.memoryPercent();
         double disk = s.diskPercent();
