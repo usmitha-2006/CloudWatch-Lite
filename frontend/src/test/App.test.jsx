@@ -20,7 +20,17 @@ const history = { from: '2026-12-19T11:45:00Z', to: '2026-12-19T12:00:00Z', minu
 
 function stubApi(overrides = {}) {
   globalThis.fetch = vi.fn(async (url) => {
-    const table = { '/api/metrics/current': current, '/api/alerts': alerts, '/api/metrics/history': history, ...overrides };
+   const table = {
+  '/api/metrics/current': current,
+  '/api/alerts': alerts,
+  '/api/metrics/history': history,
+  '/api/health': {
+    status: 'UP',
+    collector: 'UP',
+    lastSampleAt: '2026-12-19T12:00:00Z',
+  },
+  ...overrides,
+};
     const key = Object.keys(table).find((k) => String(url).startsWith(k));
     const value = table[key];
     if (value instanceof Error) throw value;

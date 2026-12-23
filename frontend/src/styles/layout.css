@@ -141,6 +141,15 @@
   background: var(--red);
   animation: none;
 }
+.live.stale .live-dot {
+  background: #f0ad4e;
+  animation: none;
+}
+
+.live.connecting .live-dot {
+  background: var(--text-muted);
+  animation: none;
+}
 
 @keyframes live-pulse {
   0% { box-shadow: 0 0 0 0 rgba(47, 208, 138, 0.55); }

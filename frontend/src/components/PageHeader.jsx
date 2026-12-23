@@ -1,10 +1,10 @@
+
 import { useEffect, useState } from 'react';
 import { useMonitoring } from '../hooks/useMonitoring.jsx';
 import { timeAgo } from '../utils/format.js';
 
-/** Title row with the live indicator ("Live, updated 2s ago" or "Connection lost"). */
 export default function PageHeader({ title, subtitle }) {
-  const { current } = useMonitoring();
+  const { current, health } = useMonitoring();
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
@@ -12,12 +12,29 @@ export default function PageHeader({ title, subtitle }) {
     return () => clearInterval(id);
   }, []);
 
-  const offline = Boolean(current.error) && current.error.status !== 503;
-  const text = offline
-    ? `Connection lost${current.updatedAt ? ` · last update ${timeAgo(current.updatedAt, now)}` : ''}`
-    : current.updatedAt
-      ? `Live · updated ${timeAgo(current.updatedAt, now)}`
-      : 'Connecting…';
+  const collector = health.data?.collector;
+  const lastSampleAt = health.data?.lastSampleAt;
+
+  let status;
+  let text;
+
+  if (health.error) {
+    status = 'offline';
+    text = 'Connection lost';
+  } else if (collector === 'STALE') {
+    status = 'stale';
+    text = lastSampleAt
+      ? `Stale · last update ${timeAgo(lastSampleAt, now)}`
+      : 'Stale · no recent metrics';
+  } else if (collector === 'UP') {
+    status = 'live';
+    text = lastSampleAt
+      ? `Live · updated ${timeAgo(lastSampleAt, now)}`
+      : 'Live';
+  } else {
+    status = 'connecting';
+    text = 'Connecting…';
+  }
 
   return (
     <header className="page-header">
@@ -25,7 +42,7 @@ export default function PageHeader({ title, subtitle }) {
         <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}
       </div>
-      <div className={`live ${offline ? 'offline' : ''}`} role="status">
+      <div className={`live ${status}`} role="status">
         <span className="live-dot" aria-hidden="true" />
         {text}
       </div>
